@@ -1063,7 +1063,7 @@ export function createItemDatabase(DB, getUserCharpage, MsgStringTable) {
 
 									clearTable(EnchantListTable);
 
-									const decodeLuaString = value => {
+									const decodeItemSafe = value => {
 										if (value == null) {
 											return null;
 										}
@@ -1118,12 +1118,12 @@ export function createItemDatabase(DB, getUserCharpage, MsgStringTable) {
 									};
 
 									ctx.MessageBox = message => {
-										console.error('[loadEnchantListFile] ' + decodeLuaString(message));
+										console.error('[loadEnchantListFile] ' + decodeItemSafe(message));
 										return 1;
 									};
 
 									ctx.C_GetSlotCount = itemDb => {
-										const baseName = decodeLuaString(itemDb);
+										const baseName = decodeItemSafe(itemDb);
 										const itemId = DB.getItemIdfromBase(baseName);
 										const item = itemId ? ItemTable[itemId] : null;
 										return item && item.slotCount ? Number(item.slotCount) : 0;
@@ -1146,7 +1146,7 @@ export function createItemDatabase(DB, getUserCharpage, MsgStringTable) {
 									};
 									ctx.AddEnchantTargetItem = (enchantId, itemDb) => {
 										const group = ensureGroup(enchantId);
-										const baseName = decodeLuaString(itemDb);
+										const baseName = decodeItemSafe(itemDb);
 										group.targetItems.push(resolveItem(baseName));
 										return 1;
 									};
@@ -1172,7 +1172,7 @@ export function createItemDatabase(DB, getUserCharpage, MsgStringTable) {
 									};
 									ctx.AddEnchantResetMaterial = (enchantId, itemDb, count) => {
 										const group = ensureGroup(enchantId);
-										const baseName = decodeLuaString(itemDb);
+										const baseName = decodeItemSafe(itemDb);
 										if (!group.reset) {
 											group.reset = { enabled: false, rate: 0, zeny: 0, materials: [] };
 										}
@@ -1193,7 +1193,7 @@ export function createItemDatabase(DB, getUserCharpage, MsgStringTable) {
 									ctx.AddEnchantRequireMaterial = (enchantId, slotNum, itemDb, count) => {
 										const group = ensureGroup(enchantId);
 										const slot = ensureSlot(group, slotNum);
-										const baseName = decodeLuaString(itemDb);
+										const baseName = decodeItemSafe(itemDb);
 										slot.require.materials.push({ ...resolveItem(baseName), count: count });
 										return 1;
 									};
@@ -1212,7 +1212,7 @@ export function createItemDatabase(DB, getUserCharpage, MsgStringTable) {
 									ctx.AddEnchantRate = (enchantId, slotNum, grade, itemDb, rate) => {
 										const group = ensureGroup(enchantId);
 										const slot = ensureSlot(group, slotNum);
-										const baseName = decodeLuaString(itemDb);
+										const baseName = decodeItemSafe(itemDb);
 										if (!slot.random[grade]) {
 											slot.random[grade] = [];
 										}
@@ -1222,7 +1222,7 @@ export function createItemDatabase(DB, getUserCharpage, MsgStringTable) {
 									ctx.AddPerfectEnchant = (enchantId, slotNum, itemDb, zeny) => {
 										const group = ensureGroup(enchantId);
 										const slot = ensureSlot(group, slotNum);
-										const baseName = decodeLuaString(itemDb);
+										const baseName = decodeItemSafe(itemDb);
 										slot.perfect[baseName] = {
 											...resolveItem(baseName),
 											zeny: zeny,
@@ -1233,8 +1233,8 @@ export function createItemDatabase(DB, getUserCharpage, MsgStringTable) {
 									ctx.AddPerfectEnchantMaterial = (enchantId, slotNum, itemDb, matDb, count) => {
 										const group = ensureGroup(enchantId);
 										const slot = ensureSlot(group, slotNum);
-										const baseName = decodeLuaString(itemDb);
-										const matName = decodeLuaString(matDb);
+										const baseName = decodeItemSafe(itemDb);
+										const matName = decodeItemSafe(matDb);
 										if (!slot.perfect[baseName]) {
 											slot.perfect[baseName] = {
 												...resolveItem(baseName),
@@ -1251,8 +1251,8 @@ export function createItemDatabase(DB, getUserCharpage, MsgStringTable) {
 									ctx.AddUpgradeEnchant = (enchantId, slotNum, itemDb, resultDb, zeny) => {
 										const group = ensureGroup(enchantId);
 										const slot = ensureSlot(group, slotNum);
-										const baseName = decodeLuaString(itemDb);
-										const resultName = decodeLuaString(resultDb);
+										const baseName = decodeItemSafe(itemDb);
+										const resultName = decodeItemSafe(resultDb);
 										slot.upgrade[baseName] = {
 											...resolveItem(baseName),
 											result: resolveItem(resultName),
@@ -1264,8 +1264,8 @@ export function createItemDatabase(DB, getUserCharpage, MsgStringTable) {
 									ctx.AddUpgradeEnchantMaterial = (enchantId, slotNum, itemDb, matDb, count) => {
 										const group = ensureGroup(enchantId);
 										const slot = ensureSlot(group, slotNum);
-										const baseName = decodeLuaString(itemDb);
-										const matName = decodeLuaString(matDb);
+										const baseName = decodeItemSafe(itemDb);
+										const matName = decodeItemSafe(matDb);
 										if (!slot.upgrade[baseName]) {
 											slot.upgrade[baseName] = {
 												...resolveItem(baseName),

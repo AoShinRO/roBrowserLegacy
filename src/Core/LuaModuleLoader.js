@@ -844,7 +844,7 @@ class LuaModuleLoader {
 		}
 		const bytes = LuaModuleLoader.toLocalUint8Array(value);
 		if (bytes) {
-			return TextEncoding.decode(bytes, 'utf-8');
+			return TextEncoding.decode(bytes);
 		}
 		return String(value);
 	}
@@ -862,7 +862,8 @@ class LuaModuleLoader {
 		if (bytes) {
 			bytes = new Uint8Array(bytes);
 		} else if (typeof data === 'string') {
-			bytes = TextEncoding.encode(data, 'utf-8');
+			// actually deadcode path since consumers always returns a `Uint8Array` or `ArrayBuffer`, but keep it for safety
+			bytes = TextEncoding.encode(data);
 		} else {
 			throw new Error(`Unsupported Lua module data type: ${typeof data}`);
 		}
@@ -1712,7 +1713,7 @@ class LuaModuleLoader {
 
 				// Guard against servers returning an HTML 404/index fallback page with HTTP 200
 				if (!LuaModuleLoader.isBinaryLub(bytes) && bytes.length > 0) {
-					const preview = TextEncoding.decode(bytes.subarray(0, Math.min(bytes.length, 256)), 'utf-8')
+					const preview = TextEncoding.decode(bytes.subarray(0, Math.min(bytes.length, 256)))
 						.trimStart()
 						.toLowerCase();
 					if (preview.startsWith('<!doctype html') || preview.startsWith('<html')) {
@@ -1954,7 +1955,7 @@ class LuaModuleLoader {
 		if (!bytes || LuaModuleLoader.isBinaryLub(bytes)) {
 			return;
 		}
-		const sourceText = TextEncoding.decode(bytes, 'utf-8');
+		const sourceText = TextEncoding.decode(bytes);
 		const deps = LuaModuleLoader.extractDependencies(sourceText);
 		if (deps.length === 0) {
 			return;

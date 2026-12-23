@@ -337,7 +337,7 @@ function loadEntries(out, count, version) {
 		pos++;
 
 		entries[i] = {
-			filename: TextEncoding.decode(out.subarray(start, end), 'utf-8'),
+			filename: TextEncoding.decode(out.subarray(start, end)),
 			pack_size: out[pos++] | (out[pos++] << 8) | (out[pos++] << 16) | (out[pos++] << 24),
 			length_aligned: out[pos++] | (out[pos++] << 8) | (out[pos++] << 16) | (out[pos++] << 24),
 			real_size: out[pos++] | (out[pos++] << 8) | (out[pos++] << 16) | (out[pos++] << 24),
